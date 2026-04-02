@@ -1,4 +1,4 @@
-# ts-blog
+# Personal Blog with TypeScript
 
 A minimal TypeScript blog. No framework overhead. Just Express, markdown, and types.
 

@@ -46,7 +46,7 @@ export function renderHome(posts: PostSummary[]): string {
       </div>
       <p>${p.excerpt}</p>
       <a href="/post/${p.slug}" class="read-more">Read more &rarr;</a>
-    </article>`
+    </article>`,
     )
     .join("\n");
 
@@ -66,7 +66,7 @@ export function renderPost(
   author: string,
   tags: string[],
   readingTime: number,
-  htmlContent: string
+  htmlContent: string,
 ): string {
   const tagLinks = tags
     .map((t) => `<a href="/tag/${t}" class="tag">${t}</a>`)
@@ -97,7 +97,7 @@ export function renderTagPage(tag: string, posts: PostSummary[]): string {
       <a href="/post/${p.slug}"><h2>${p.title}</h2></a>
       <div class="meta"><span>${p.date}</span> &bull; <span>${p.readingTime} min read</span></div>
       <p>${p.excerpt}</p>
-    </article>`
+    </article>`,
     )
     .join("\n");
 
@@ -117,7 +117,43 @@ export function renderNotFound(): string {
       <h1>404</h1>
       <p>This page does not exist.</p>
       <a href="/">Go home</a>
-    </section>`
+    </section>`,
   );
 }
 
+export function renderAbout(): string {
+  const body = `
+    <section class="about">
+      <h1>About</h1>
+      <div class="about-body">
+        <p>
+          Hey, I'm AbuBakr. A builder from Uzbekistan obsessed with clean code,
+          thoughtful design, and shipping things that matter.
+        </p>
+        <p>
+          I work on developer tools, web products, and the occasional late-night
+          side project. Currently building 
+          <a href="https://vinex.uz" target="_blank">Vinex.uz</a> 
+          and studying AI at the intersection of software and systems.
+        </p>
+        <p>
+          This blog is where I think out loud. About building, about code,
+          about the craft of making things with intention.
+        </p>
+        <h2>What I work with:</h2>
+        <ul>
+          <li>TypeScript, Node.js, React</li>
+          <li>AI tooling and developer experience</li>
+          <li>UI/UX and web design</li>
+        </ul>
+        <h2>Socials:</h2>
+        <ul>
+          <li><a href="https://github.com/nafderlin" target="_blank">GitHub</a></li>
+          <li><a href="https://instagram.com/nafderlin" target="_blank">Instagram</a></li>
+          <li><a href="mailto:hello@abubakr.pro">hello@abubakr.pro</a></li>
+        </ul>
+      </div>
+    </section>`;
+
+  return baseLayout("About", body);
+}

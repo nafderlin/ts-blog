@@ -11,6 +11,7 @@ import {
   renderPost,
   renderTagPage,
   renderNotFound,
+  renderAbout,
 } from "../utils/templates";
 
 const router = Router();
@@ -36,14 +37,18 @@ router.get("/post/:slug", (req: Request, res: Response) => {
       post.frontmatter.author,
       post.frontmatter.tags,
       post.readingTime,
-      html
-    )
+      html,
+    ),
   );
 });
 
 router.get("/tag/:tag", (req: Request, res: Response) => {
   const posts = getPostsByTag(req.params.tag);
   res.send(renderTagPage(req.params.tag, posts));
+});
+
+router.get("/about", (_req: Request, res: Response) => {
+  res.send(renderAbout());
 });
 
 export default router;
